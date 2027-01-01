@@ -1,0 +1,12 @@
+{
+  "name": "英検1級・リプロダクション",
+  "short_name": "リプロダクション",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#8fcd5a",
+  "theme_color": "#8fcd5a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
