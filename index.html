@@ -36,8 +36,8 @@
   button.selected { background: #2f7fc4; border-color: #2f7fc4; color: #fff; font-weight: bold; }
   button:disabled { opacity: .4; cursor: default; }
   .part-btn small { display: block; font-size: 12px; opacity: .75; margin-top: 2px; }
-  #setRow { gap: 6px; }
-  #setRow button { padding: 8px 0; width: 52px; font-size: 16px; }
+  #setSelect { font: inherit; font-size: 18px; padding: 12px 16px; border: 2px solid #b9cddd;
+    border-radius: 12px; background: #f4f9fd; color: #21303f; min-width: 220px; }
   #startBtn {
     width: 100%; margin-top: 24px; padding: 16px; font-size: 20px; font-weight: bold;
     background: #2f7fc4; border-color: #2f7fc4; color: #fff;
@@ -91,7 +91,7 @@
     <div class="step-label">② パート</div>
     <div class="btn-row" id="partRow"></div>
     <div class="step-label">③ セット</div>
-    <div class="btn-row" id="setRow"></div>
+    <select id="setSelect"></select>
     <div class="step-label">④ 問題</div>
     <div class="btn-row" id="noRow"></div>
     <div id="modeNote" style="color:#c0392b;font-size:14px;margin-top:14px"></div>
@@ -159,11 +159,17 @@ function renderSelect() {
     sel.part = b.dataset.part; sel.no = null; renderSelect();
   });
   const sets = Object.keys(DATA[sel.part].items).sort((a, b) => a - b);
-  $("setRow").innerHTML = sets.map(n =>
-    `<button class="${sel.set === n ? "selected" : ""}" data-set="${n}">${n}</button>`).join("");
-  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
-    sel.set = b.dataset.set; sel.no = null; renderSelect();
-  });
+  let opts = `<option value="">セットを選んでね</option>`;
+  for (let g = 0; g < sets.length; g += 10) {
+    const grp = sets.slice(g, g + 10);
+    opts += `<optgroup label="Set ${grp[0]}〜${grp[grp.length - 1]}">` +
+      grp.map(n => `<option value="${n}" ${sel.set === n ? "selected" : ""}>Set ${n}</option>`).join("") +
+      `</optgroup>`;
+  }
+  $("setSelect").innerHTML = opts;
+  $("setSelect").onchange = e => {
+    sel.set = e.target.value || null; sel.no = null; renderSelect();
+  };
   if (sel.set) {
     const nos = Object.keys(DATA[sel.part].items[sel.set]).sort((a, b) => parseInt(a) - parseInt(b));
     $("noRow").innerHTML =
